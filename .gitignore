@@ -1,0 +1,32 @@
+# Environment, caches, local credentials
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials.json
+secrets.json
+.vscode/
+.DS_Store
+Thumbs.db
+# Never copy private project files here
+/data/raw/
+/data/processed/
+/references/
+/reports/private/
+/dashboard/screenshots/
+/dashboard/backup/
+*.pbix
+*.pbit
+*.xlsx
+*.xls
+*.docx
+*.pdf
+*.dump
+*.bak
