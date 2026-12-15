@@ -56,7 +56,39 @@ Dashboard asli telah disusun dan didokumentasikan dalam laporan empat halaman:
 | Strategi portofolio (Portfolio Strategy) | Menampilkan matriks pertumbuhan dan volatilitas, peringkat CAGR, segmentasi, konsistensi klasifikasi, dan rekomendasi strategis. |
 | Kualitas data (Data Quality) | Menampilkan hasil rekonsiliasi, data pembanding yang kosong, ketidaksesuaian nilai, matriks audit produk-tahun, dan cakupan harga. |
 
-File Power BI asli dan ekspor PDF tidak disertakan karena memuat informasi operasional internal dan belum mendapat persetujuan publikasi. Pratinjau berbasis data sintetis dapat dilihat di [panduan reproduksi](docs/reproducibility.md#temuan-utama-demonstrasi). Pratinjau tersebut bukan tangkapan layar dashboard asli.
+### Pratinjau dashboard untuk publik
+
+Keempat visual berikut merupakan rekonstruksi tata letak berdasarkan ekspor Power BI asli. Identitas mitra, nilai KPI, bentuk grafik yang merepresentasikan nilai aktual, peringkat produk, dan rincian audit disembunyikan. Visual ini bersifat statis, bukan tangkapan layar asli atau dashboard interaktif.
+
+<details open>
+<summary><b>1. Ringkasan eksekutif</b></summary>
+
+![Ringkasan eksekutif](assets/dashboard-public/01-executive-overview.svg)
+
+</details>
+
+<details>
+<summary><b>2. Kinerja produk</b></summary>
+
+![Kinerja produk](assets/dashboard-public/02-product-performance.svg)
+
+</details>
+
+<details>
+<summary><b>3. Strategi portofolio</b></summary>
+
+![Strategi portofolio](assets/dashboard-public/03-portfolio-strategy.svg)
+
+</details>
+
+<details>
+<summary><b>4. Kualitas data</b></summary>
+
+![Kualitas data](assets/dashboard-public/04-data-quality.svg)
+
+</details>
+
+File Power BI asli dan ekspor PDF internal tidak diunggah. Untuk melihat contoh analisis dengan grafik dan angka fiktif yang dapat direproduksi, buka [panduan reproduksi](docs/reproducibility.md#temuan-utama-demonstrasi).
 
 ## Struktur dan implementasi
 
