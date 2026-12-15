@@ -1,73 +1,78 @@
-# Analisis Portofolio Produk Agribisnis | Product Portfolio Intelligence
+# Agribusiness Product Portfolio Intelligence
 
-**Demonstrasi data sintetis | Python · SQL · Data Quality · Business Intelligence**
+**Real-world data analytics case study | VINIX7 Independent Study | Python · SQL · Power BI**
 
-Proyek ini mendemonstrasikan alur analisis data agribisnis dari audit kualitas data hingga penyaringan awal prioritas pengembangan produk. Seluruh identitas produk, volume produksi, harga, dan masalah rekonsiliasi bersifat fiktif dan dibuat secara independen. Repository ini tidak menyertakan catatan perusahaan, laporan internal, kredensial, notebook privat, atau file Power BI Import dari proyek asli.
+A business analytics project addressing historical production performance, data quality and product portfolio prioritization for an agribusiness partner in Cangkringan, Yogyakarta. The original project uses operational records from the partner. This public repository presents the analytical approach and non-numeric case findings, together with an independently generated synthetic dataset for reproducibility.
 
-![Alur analisis](assets/workflow.svg)
+[Case study and business recommendations](docs/case_study.md) · [Reproducible code example](docs/reproducibility.md) · [BI design](dashboard/README.md)
 
-## Pertanyaan bisnis
+## Business problem
 
-- Produk mana yang memiliki pertumbuhan historis lebih tinggi dengan volatilitas pertumbuhan lebih rendah?
-- Pada produk dan tahun mana catatan pembanding tidak tersedia atau berbeda nilainya?
-- Seberapa sensitif klasifikasi portofolio terhadap perubahan metrik, batas klasifikasi, dan periode pengamatan?
-- Bukti tambahan apa yang diperlukan sebelum mengambil keputusan pengembangan produk?
+The partner's historical records are spread across spreadsheet tables. Before using these records to support product development decisions, management needs consistent production data, an understanding of growth and volatility, and a clear picture of information gaps.
 
-## Temuan utama demonstrasi
+## Analytical workflow
 
-| Indikator | Hasil fiktif |
-|---|---:|
-| Produk / observasi produksi | 6 / 36 |
-| Masalah audit | 12 / 36 (33,33%) |
-| Cakupan harga berdasarkan produk | 5 / 6 (83,33%) |
-| Median CAGR / YoY Volatility | 14,78% / 9,47 pp |
-| Segment Agreement | 18 / 24 (75%) |
-| Segmentasi | 2 Growth Priority, 1 Volatile Growth, 1 Steady Growth, 2 Review Required |
+![Analytical workflow](assets/workflow.svg)
 
-![Pratinjau analisis data sintetis](assets/demo_preview.svg)
+1. Restructure annual production and price tables into product-year observations.
+2. Audit missing values, reconcile comparison records and standardize product identifiers and units.
+3. Explore historical growth and volatility using YoY growth, CAGR and descriptive statistics.
+4. Screen product portfolios using relative growth and volatility, with sensitivity checks.
+5. Translate findings into decision-support recommendations and a BI reporting design.
 
-Pratinjau di atas merupakan grafik statis yang dihasilkan dari analisis data sintetis, **bukan screenshot Power BI**. Demo Bio B memiliki CAGR tertinggi, tetapi volatilitasnya tinggi dan tidak memiliki catatan harga. Demo Bio A dan E berada pada kelompok pertumbuhan relatif tinggi dan volatilitas relatif rendah. Temuan ini menggambarkan strategic screening, bukan rekomendasi bagi perusahaan nyata.
+## Findings from the original case
 
-## Cara menjalankan ulang analisis
+The following qualitative findings were checked against the original partner workbook. Exact production volumes, prices, product-level rankings and internal discrepancies are withheld.
 
-Pipeline utama menggunakan Python 3.10 atau lebih baru dan hanya membutuhkan standard library. Jalankan dari folder utama repository:
+| Finding | Business implication |
+|---|---|
+| Production records show higher end-period than start-period volumes across the observed products. | Investigate whether growth is supported by demand, capacity and margins before expanding. |
+| Some product histories contain year-to-year declines despite longer-term growth. | Use volatility alongside growth rather than ranking products on growth alone. |
+| Comparison tables contain both missing entries and conflicting values. | Establish an authoritative data source and resolve discrepancies before operational decisions. |
+| Historical price information is incomplete for some products. | Avoid treating missing prices as zero or estimating revenue from production alone. |
+| Products are recorded in different physical units. | Compare within compatible units or use dimensionless growth indicators. |
 
-```powershell
+See the [case study](docs/case_study.md) for evidence boundaries, interpretation and recommendations. These findings are not claims of realized financial impact.
+
+## Business intelligence
+
+The reporting design covers executive overview, product performance, portfolio strategy and data quality. The original Power BI file and screenshots are not included in this public release because their contents have not been cleared for publication.
+
+![Synthetic-data visualization preview](assets/demo_preview.svg)
+
+*The preview above is a static visualization generated from fictional data. It illustrates the analytical presentation, not the original Power BI dashboard or real partner results.*
+
+## Explore the implementation
+
+| Component | Location |
+|---|---|
+| Data audit, EDA, portfolio segmentation | [notebooks/](notebooks/) |
+| Python pipeline and tests | [scripts/](scripts/) |
+| SQL schema, views and analysis | [sql/](sql/) |
+| Data model | [ERD](assets/erd.svg) |
+| Methods and metric definitions | [Methodology](docs/methodology.md) |
+| Synthetic example and recorded validation results | [Reproducibility guide](docs/reproducibility.md) |
+
+Run the public example with Python 3.10+ from the repository root:
+
+```bash
 python scripts/generate_demo_data.py
 python scripts/run_demo.py
 python scripts/test_demo.py
 python scripts/test_sql_demo.py
 ```
 
-Generator deterministik menulis ulang empat CSV input sintetis. Pipeline analisis menghasilkan empat CSV dan satu ringkasan JSON dalam `reports/demo/`. Pengujian SQL compatibility menggunakan SQLite, **bukan** MySQL. Lihat [panduan MySQL](docs/mysql_setup.md) untuk pengaturan dan validasi langsung pada server. Notebook opsional membutuhkan Jupyter dan ipykernel. Buka notebook dan pilih Run All. Analisis utama diimpor dari modul Python yang sudah diuji.
+The notebooks are optional and require Jupyter and ipykernel. SQL compatibility tests use SQLite, while MySQL setup is documented separately. The public example is not a reproduction of the partner's exact numerical results.
 
-## Struktur repository
+## Data governance and limitations
 
-| Folder | Isi |
-|---|---|
-| `data/synthetic/` | CSV produk, produksi, pembanding, dan harga fiktif |
-| `scripts/` | Generator deterministik, analisis, dan validasi |
-| `notebooks/` | Audit, EDA, dan sensitivity analysis |
-| `sql/` | Schema MySQL 8.0, seed data, analytical views, dan validasi |
-| `reports/demo/` | Hasil analisis yang dapat direproduksi |
-| `assets/` | Diagram alur, ERD, dan pratinjau statis |
-| `dashboard/` | Dokumentasi desain Power BI dan field mapping |
-| `docs/` | Data dictionary, metodologi, dan panduan MySQL |
+- Original partner workbooks, internal reports, exact values, credentials and embedded BI datasets are not distributed.
+- Public CSVs, generated metrics and SVG preview are synthetic. They must not be interpreted as partner performance.
+- Production does not equal sales. Price information alone does not establish revenue or profitability.
+- A short annual time series supports descriptive screening rather than causal inference or reliable forecasting.
+- No claim is made that the original dashboard has been deployed or that recommendations have produced measured business impact.
+- Public Power BI screenshots or interactive reports require a disclosure review and partner clearance before release.
 
-![ERD database demonstrasi](assets/erd.svg)
+## Project context
 
-## Metodologi dan keterbatasan
-
-Lihat [metodologi analisis](docs/methodology.md) dan [data dictionary](docs/data_dictionary.md). Metode yang digunakan meliputi rekonsiliasi berdasarkan kombinasi produk-tahun, YoY Growth, CAGR, simpangan baku populasi, CV, segmentasi berdasarkan median, dan empat skenario pembanding. Harga yang tidak tersedia tetap dianggap missing. Pertumbuhan harga tidak dihitung dengan melompati tahun yang tidak memiliki harga. Volume produksi hanya dijumlahkan dalam satuan yang sama. Produksi bukan penjualan dan harga bukan pendapatan. Enam observasi tahunan per produk mendukung analisis deskriptif, bukan forecasting atau inferensi kausal. Batas median bersifat relatif terhadap sampel. Segment Agreement mengukur konsistensi klasifikasi, bukan akurasi prediksi atau risiko bisnis. Verifikasi faktual tidak berlaku pada data fiktif.
-
-## Status validasi dan publikasi
-
-- Pengujian Python: **11/11 PASS** pada lingkungan pembuatan paket dan pengujian lokal.
-- Pengujian kompatibilitas Python–SQL (SQLite): **538/538 PASS**.
-- Validasi MySQL Server lokal: **16/16 PASS**.
-- Median CAGR dan YoY Volatility terkonfirmasi sebesar 14,78% dan 9,47 pp.
-- Eksekusi Jupyter Notebook: **3/3 PASS** pada lingkungan pembuatan paket.
-- Implementasi Power BI versi publik dan pengukuran performa BI secara kuantitatif belum divalidasi.
-- Pratinjau dashboard merupakan visualisasi statis berdasarkan data sintetis.
-- Hasil pengujian proyek privat tidak berlaku untuk demonstrasi ini.
-- Data perusahaan asli, laporan privat, kredensial, dan screenshot dashboard internal tidak didistribusikan. Tinjau setiap file baru sebelum staging atau publikasi.
+VINIX7 Independent Study, Project Berdampak, Cangkringan, Yogyakarta. The program proposal identifies data cleaning, exploratory data analysis, visualization and analytical reporting as the Data Analyst workstream. The public repository separates the real business case from the synthetic technical example to protect partner information.
