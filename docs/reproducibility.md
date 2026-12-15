@@ -1,4 +1,4 @@
-# Reproducible synthetic-data example
+# Contoh analisis yang dapat direproduksi dengan data sintetis
 
 **Demonstrasi data sintetis | Python · SQL · Data Quality · Business Intelligence**
 
