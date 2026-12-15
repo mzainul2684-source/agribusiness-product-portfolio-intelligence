@@ -1,31 +1,38 @@
-# Real-world case study
+# Studi kasus analisis portofolio produk agribisnis
 
-## Context and objective
+## Konteks dan tujuan
 
-This case concerns the VINIX7 Project Berdampak agribusiness workstream in Cangkringan. The objective is to turn historical production records into reliable descriptive insights for product portfolio decisions. The original source reviewed for this public summary is a partner-provided spreadsheet containing two production recap tables, an average-price table and marketing-area information. The source workbook is retained privately.
+Proyek Berdampak VINIX7 di Cangkringan ini bertujuan mengolah catatan produksi historis menjadi informasi deskriptif untuk mendukung evaluasi portofolio produk. Sumber asli berupa spreadsheet mitra yang memuat dua tabel rekap produksi, tabel harga rata-rata, dan informasi wilayah pemasaran. File sumber disimpan secara privat.
 
-## Data quality and exploratory findings
+## Temuan dan rekomendasi
 
-| Original-source observation | Interpretation | Recommended action |
+| Temuan dari sumber asli | Interpretasi | Rekomendasi |
 |---|---|---|
-| The main production table contains annual values across the observed products. The comparison table has blanks for some product-year combinations. | A missing comparison value does not imply zero production. | Preserve nulls and distinguish missing comparisons from mismatched records. |
-| Some populated comparison values differ from the corresponding main-table values. | Neither table can be declared factually correct solely because it is more complete. | Confirm source ownership, reporting dates and corrections with the partner before establishing a trusted baseline. |
-| Every observed product has a higher final-year production value than its first-year value. Some series have interim declines. | Positive long-run change does not imply consistent annual growth. | Assess CAGR alongside YoY volatility and investigate capacity and demand drivers. |
-| Average-price coverage is incomplete across products. | Comparable production trends can be evaluated, but complete price-based comparisons cannot. | Improve price recording and join sales quantities and cost data before financial prioritization. |
-| Physical production units differ between products. | A single summed volume across unlike units is not meaningful. | Aggregate within units and use dimensionless indicators for cross-product screening. |
+| Tabel produksi utama memuat nilai tahunan, sedangkan tabel pembanding memiliki data kosong. | Data pembanding yang kosong tidak berarti produksi nol. | Pertahankan nilai kosong dan bedakan data yang tidak tersedia dari nilai yang tidak sesuai. |
+| Sebagian nilai pembanding berbeda dari tabel utama. | Kelengkapan suatu tabel tidak membuktikan kebenaran faktualnya. | Konfirmasi sumber, tanggal pelaporan, dan koreksi kepada mitra. |
+| Volume produksi akhir periode lebih tinggi daripada awal periode pada seluruh produk yang diamati. Sebagian mengalami penurunan pada tahun tertentu. | Pertumbuhan jangka panjang tidak selalu konsisten setiap tahun. | Pertimbangkan CAGR dan volatilitas YoY serta evaluasi kapasitas dan permintaan. |
+| Cakupan harga rata-rata belum lengkap. | Perbandingan berbasis harga masih terbatas. | Perbaiki pencatatan harga dan lengkapi data penjualan serta biaya. |
+| Satuan fisik produk berbeda. | Penjumlahan volume lintas satuan tidak bermakna. | Gunakan agregasi per satuan dan indikator pertumbuhan tanpa satuan. |
 
-These are qualitative observations checked against the original workbook, not invented synthetic results. Product identities, exact values, dates of discrepancies, rankings and commercially sensitive metrics are intentionally omitted. The original workbook has not been independently audited for factual accuracy.
+Temuan tersebut merupakan observasi kualitatif dari data asli, bukan hasil simulasi. Identitas produk yang terkait temuan, angka pasti, waktu ketidaksesuaian, peringkat, dan metrik komersial tidak dipublikasikan. Kebenaran faktual catatan asli belum diverifikasi secara independen.
 
-## Portfolio decision framework
+## Kerangka evaluasi portofolio
 
-Use CAGR to summarize long-run growth and standard deviation of YoY growth to describe historical variability. Compare products relative to the observed portfolio and run alternative metric/threshold/time-window scenarios. A high-growth, low-volatility segment is a candidate for further review, not automatic evidence of profitability or a recommendation to invest.
+CAGR merangkum pertumbuhan jangka panjang, sedangkan simpangan baku pertumbuhan YoY menggambarkan variasi historis. Produk dibandingkan secara relatif terhadap portofolio dengan pengujian sensitivitas berdasarkan metrik, batas klasifikasi, dan periode pengamatan.
 
-Before any expansion decision, obtain sales demand, inventory movements, contribution margins, capacity constraints and market information. No product-specific recommendation or measured business outcome is asserted in this public summary.
+Laporan Power BI asli mengelompokkan produk dalam segmen Steady Growth dan Volatile Growth. Pertumbuhan tinggi tidak otomatis menunjukkan profitabilitas atau kelayakan ekspansi. Diperlukan data permintaan, penjualan, persediaan, margin, kapasitas, serta informasi pasar sebelum mengambil keputusan. Tidak ada klaim mengenai dampak bisnis yang telah terukur.
 
-## BI reporting design
+## Dashboard Power BI
 
-The intended reporting views are executive overview, product performance, portfolio strategy and data quality. The [public preview](../assets/demo_preview.svg) uses fictional data and is not an original Power BI screenshot. The [BI documentation](../dashboard/README.md) describes the reproducible design. An original dashboard export is not included pending source inspection and publication clearance.
+Ekspor PDF laporan asli memuat empat halaman:
 
-## Evidence and reproducibility
+- Ringkasan eksekutif: indikator utama, tren produksi, perbandingan produk, dan distribusi segmen.
+- Kinerja produk: produksi, harga, pertumbuhan, volatilitas, dan indeks historis.
+- Strategi portofolio: matriks pertumbuhan-volatilitas, peringkat, sensitivitas segmentasi, dan rekomendasi.
+- Kualitas data: hasil rekonsiliasi, matriks audit, dan cakupan harga.
 
-The program proposal describes the Data Analyst workstream. The implementation letter records a commitment to apply student work, not proof that this particular dashboard was deployed. Original documents are not uploaded. The [synthetic technical example](reproducibility.md) allows reviewers to inspect the methodology, code and test documentation without accessing internal records. Its numerical results are unrelated to the original case.
+Ekspor PDF asli tidak diunggah karena mengandung angka operasional, peringkat produk, dan rincian audit internal. [Pratinjau publik](../assets/demo_preview.svg) menggunakan data fiktif dan bukan tangkapan layar Power BI asli. Lihat [dokumentasi BI](../dashboard/README.md) untuk desain contoh yang dapat direproduksi.
+
+## Bukti dan reproduksi
+
+Proposal program menjelaskan lingkup Data Analyst. Surat keterangan implementasi mencatat komitmen penerapan hasil karya mahasiswa, bukan bukti bahwa dashboard ini telah digunakan secara operasional. Dokumen asli tidak diunggah. [Contoh teknis sintetis](reproducibility.md) memungkinkan pembaca memeriksa metodologi, kode, dan dokumentasi pengujian tanpa memperoleh data internal. Hasil numeriknya bukan hasil studi kasus asli.
