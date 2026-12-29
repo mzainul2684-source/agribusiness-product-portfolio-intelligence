@@ -1,9 +1,17 @@
-# Metodologi analisis data sintetis
+# Metodologi analisis
 
-- **Baseline:** enam produk fiktif dengan observasi tahunan 2020–2025. Data pembanding dibuat secara terpisah dengan beberapa nilai yang hilang atau berbeda. Kecocokan nilai hanya menunjukkan konsistensi. Verifikasi faktual tidak berlaku untuk data fiktif.
-- **Audit:** perbandingan nilai secara tepat berdasarkan `product_id` dan `report_year`. Missing comparison dan value mismatch merupakan masalah audit. Audit Issue Rate = jumlah masalah / jumlah observasi baseline × 100. Price Coverage = jumlah produk dengan minimal satu harga / total produk × 100.
-- **YoY Growth (%):** (nilai tahun berjalan / nilai tahun kalender sebelumnya − 1) × 100. Tahun pertama dan pasangan harga yang tidak tersedia menghasilkan nilai kosong. Indeks menggunakan tahun 2020 sebagai basis 100. Jika harga dasar tidak tersedia, indeks harga kosong. Pertumbuhan harga tidak dihitung dengan melompati tahun yang hilang.
-- **CAGR (%):** ((nilai akhir / nilai awal)^(1 / jumlah interval tahunan) − 1) × 100. Overall Growth (%) = (nilai akhir / nilai awal − 1) × 100. YoY Volatility merupakan simpangan baku populasi dari persentase YoY, dalam pp. CV (%) = simpangan baku populasi volume / rata-rata volume × 100. Baseline harus positif untuk metrik pertumbuhan demonstrasi ini. Tidak ada pembulatan sebelum klasifikasi.
-- **Segmentasi utama berbasis aturan:** pertumbuhan tinggi jika CAGR ≥ median CAGR. Volatilitas rendah jika volatilitas ≤ median volatilitas. Kombinasi pertumbuhan tinggi/volatilitas rendah = Growth Priority, tinggi/tinggi = Volatile Growth, rendah/rendah = Steady Growth, rendah/tinggi = Review Required. Batas bersifat relatif, bukan standar eksternal. Metode ini bukan BCG Matrix atau clustering.
-- **Sensitivity analysis:** skenario 1 menggunakan median CAGR dan median CV periode penuh. Skenario 2 menggunakan rata-rata CAGR dan rata-rata volatilitas periode penuh. Skenario 3 menggunakan CAGR dan volatilitas 2020–2024 dengan batas median periode penuh. Skenario 4 menggunakan metrik 2020–2024 dengan median yang dihitung ulang untuk periode tersebut. Product Agreement = jumlah klasifikasi yang sama dengan metode utama / 4 × 100. Portfolio Agreement = jumlah perbandingan yang cocok / seluruh perbandingan produk-skenario × 100.
-- **Batas interpretasi:** volume hanya dijumlahkan dalam satuan yang sama. Harga nominal fiktif bukan transaksi aktual. Tidak dilakukan inferensi pendapatan, margin, pangsa pasar, atau permintaan. Hasil digunakan untuk demonstrasi strategic screening, bukan rekomendasi bisnis aktual.
+Metodologi dirangkum dari lingkup pekerjaan dan laporan Power BI asli. Angka operasional dan ambang klasifikasi aktual tidak dipublikasikan.
+
+| Metrik | Definisi dan interpretasi |
+|---|---|
+| Pertumbuhan YoY | Perubahan persentase terhadap tahun sebelumnya. Tidak dihitung apabila pembanding tidak tersedia. |
+| CAGR | Tingkat pertumbuhan majemuk dari nilai awal dan nilai akhir berdasarkan interval tahun. |
+| Volatilitas YoY | Simpangan baku persentase pertumbuhan tahunan, dalam poin persentase. |
+| Indeks produksi dan harga | Perbandingan terhadap nilai tahun dasar dengan indeks 100. |
+| Audit Issue Rate | Proporsi observasi baseline dengan nilai pembanding berbeda atau tanpa pembanding. |
+| Price Coverage | Proporsi produk yang memiliki catatan harga. |
+| Segment Agreement | Konsistensi klasifikasi terhadap skenario evaluasi alternatif, bukan akurasi prediksi. |
+
+Segmentasi menggunakan pertumbuhan dan volatilitas secara relatif terhadap portofolio yang diamati. Laporan asli memperlihatkan kelompok Steady Growth dan Volatile Growth. Ambang bersifat relatif, bukan standar industri. Penilaian dilakukan sebagai penyaringan awal sebelum keputusan pengembangan.
+
+Volume hanya dijumlahkan dalam satuan yang sama. Harga kosong dipertahankan sebagai tidak tersedia. Produksi bukan penjualan. Kecocokan nilai antarcatatan dan konsistensi komputasi tidak berarti data telah diverifikasi secara faktual. Periode tahunan terbatas tidak mendukung kesimpulan sebab-akibat atau peramalan yang andal.

@@ -1,27 +1,14 @@
-# Dokumentasi desain Business Intelligence
+# Dokumentasi Power BI
 
-Folder ini mendokumentasikan demonstrasi publik menggunakan data sintetis. File Power BI Import dan screenshot proyek privat sengaja tidak disertakan. Pratinjau SVG adalah ilustrasi statis yang dibuat berdasarkan hasil CSV sintetis, bukan screenshot laporan Power BI yang berfungsi. PBIX versi publik belum dibangun atau diuji.
+Empat PNG berikut berasal dari ekspor PDF laporan Power BI asli yang dirasterisasi dan diberi sensor permanen. Bukan desain ulang, data simulasi, atau dashboard interaktif.
 
-## Panduan opsional reproduksi Power BI
-
-Impor `data/synthetic/products.csv` sebagai Dim_Product, buat dimensi tahun berisi enam baris (2020–2025), dan impor `reports/demo/annual_metrics.csv` sebagai Fact_Annual serta `reports/demo/portfolio_segmentation.csv` sebagai Portfolio. Atur tahun sebagai whole number serta volume, harga, dan metrik sebagai tipe numerik. Pertahankan harga yang tidak tersedia sebagai null. Gunakan relationship one-to-many dengan arah filter tunggal dari produk dan tahun ke Fact_Annual. Portfolio memiliki satu baris per produk. Gunakan relationship produk dengan key unik (Power BI mungkin memilih one-to-one). Jangan menghubungkan fact tahunan langsung ke Portfolio. Gunakan `audit_status` pada Fact_Annual untuk audit matrix dan chart. Periksa filter model sebelum penggunaan.
-
-| Halaman | Visual yang disarankan |
+| Halaman | Dokumentasi |
 |---|---|
-| Executive Overview | Jumlah produk, volume tahunan dengan filter Liter, tren per satuan, jumlah produk setiap segmen |
-| Product Performance | Slicer produk tunggal dan tahun, produksi dan harga tahunan, YoY, serta indeks. Grafik historis mempertahankan seluruh tahun. Harga yang hilang dan YoY tahun pertama tetap kosong. |
-| Portfolio Strategy | Scatter chart dengan volatilitas pada sumbu X dan CAGR pada sumbu Y, garis median, ranking, scenario agreement, serta tabel strategi. Konteks tetap periode penuh. |
-| Data Quality | Jumlah audit, tingkat masalah, cakupan harga, distribusi status, audit matrix produk-tahun, dan tabel cakupan. |
+| Ringkasan eksekutif | [01-executive-overview.png](01-executive-overview.png) |
+| Kinerja produk | [02-product-performance.png](02-product-performance.png) |
+| Strategi portofolio | [03-portfolio-strategy.png](03-portfolio-strategy.png) |
+| Kualitas data | [04-data-quality.png](04-data-quality.png) |
 
-Contoh DAX measures berikut bersifat ilustratif dan belum divalidasi pada PBIX publik:
+Sensor meliputi identitas mitra, nilai KPI, label numerik, identitas produk, serta rincian rekomendasi dan audit internal. Sebagian bentuk grafik asli dipertahankan untuk memperlihatkan cara menyampaikan tren dan perbandingan relatif. Rincian audit yang dapat terungkap melalui panjang batang, proporsi, atau warna matriks ikut disembunyikan.
 
-```dax
-Production Observations = COUNTROWS(Fact_Annual)
-Audit Issues = CALCULATE([Production Observations], Fact_Annual[audit_status] <> "match")
-Audit Issue Rate = DIVIDE([Audit Issues], [Production Observations])
-Product CAGR = DIVIDE(SELECTEDVALUE(Portfolio[cagr_pct]), 100)
-Product Volatility = SELECTEDVALUE(Portfolio[yoy_volatility_pp])
-Portfolio Agreement = DIVIDE(AVERAGE(Portfolio[segment_agreement_pct]), 100)
-```
-
-Format measure tingkat dan rasio sebagai persentase. Kolom persentase CSV sudah menggunakan skala 0–100. Bagi dengan 100 hanya ketika mengonversinya menjadi pecahan persentase DAX. Volatilitas tetap dalam percentage points. Jangan menjumlahkan volume dari satuan berbeda atau menyimpulkan penjualan dari produksi. Agreement menunjukkan konsistensi klasifikasi, bukan akurasi prediksi. Verifikasi faktual tidak berlaku untuk data demonstrasi.
+Sumber asli adalah laporan Power BI periode 2020–2025 dengan catatan bahwa data belum diverifikasi secara faktual. File sumber PDF dan PBIX tidak dipublikasikan. Gambar tidak memuat interaksi, filter yang dapat dijalankan, atau dataset tertanam.

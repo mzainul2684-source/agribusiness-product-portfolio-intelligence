@@ -1,38 +1,23 @@
-# Studi kasus analisis portofolio produk agribisnis
+# Studi kasus dan rekomendasi bisnis
 
-## Konteks dan tujuan
+## Konteks
 
-Proyek Berdampak VINIX7 di Cangkringan ini bertujuan mengolah catatan produksi historis menjadi informasi deskriptif untuk mendukung evaluasi portofolio produk. Sumber asli berupa spreadsheet mitra yang memuat dua tabel rekap produksi, tabel harga rata-rata, dan informasi wilayah pemasaran. File sumber disimpan secara privat.
+Proyek Berdampak VINIX7 di Cangkringan berfokus pada pengolahan data operasional untuk membantu evaluasi kinerja dan strategi portofolio mitra agribisnis. Sumber asli berupa spreadsheet yang memuat dua tabel produksi, catatan harga rata-rata, dan informasi pemasaran. Laporan Power BI periode 2020–2025 mendokumentasikan hasil analisis.
 
-## Temuan dan rekomendasi
+## Temuan dan interpretasi
 
-| Temuan dari sumber asli | Interpretasi | Rekomendasi |
+| Observasi asli | Interpretasi | Tindak lanjut |
 |---|---|---|
-| Tabel produksi utama memuat nilai tahunan, sedangkan tabel pembanding memiliki data kosong. | Data pembanding yang kosong tidak berarti produksi nol. | Pertahankan nilai kosong dan bedakan data yang tidak tersedia dari nilai yang tidak sesuai. |
-| Sebagian nilai pembanding berbeda dari tabel utama. | Kelengkapan suatu tabel tidak membuktikan kebenaran faktualnya. | Konfirmasi sumber, tanggal pelaporan, dan koreksi kepada mitra. |
-| Volume produksi akhir periode lebih tinggi daripada awal periode pada seluruh produk yang diamati. Sebagian mengalami penurunan pada tahun tertentu. | Pertumbuhan jangka panjang tidak selalu konsisten setiap tahun. | Pertimbangkan CAGR dan volatilitas YoY serta evaluasi kapasitas dan permintaan. |
-| Cakupan harga rata-rata belum lengkap. | Perbandingan berbasis harga masih terbatas. | Perbaiki pencatatan harga dan lengkapi data penjualan serta biaya. |
-| Satuan fisik produk berbeda. | Penjumlahan volume lintas satuan tidak bermakna. | Gunakan agregasi per satuan dan indikator pertumbuhan tanpa satuan. |
+| Sebagian kombinasi produk-tahun tidak mempunyai catatan pembanding. | Tidak adanya pembanding tidak berarti produksi nol. | Pertahankan nilai kosong dan lengkapi pencatatan. |
+| Sebagian nilai pembanding tidak sama dengan nilai tabel utama. | Konsistensi pencatatan perlu diperbaiki. | Konfirmasi sumber, tanggal pelaporan, dan koreksi dengan mitra. |
+| Produk yang diamati memiliki kenaikan antara awal dan akhir periode, tetapi sebagian mengalami penurunan tahunan. | Pertumbuhan majemuk tidak menjamin kestabilan tahunan. | Pertimbangkan CAGR dan volatilitas secara bersamaan. |
+| Harga historis belum tersedia untuk seluruh produk. | Evaluasi berbasis harga dan finansial masih terbatas. | Lengkapi data harga, jumlah penjualan, dan biaya. |
+| Satuan fisik produk berbeda. | Penjumlahan volume lintas satuan tidak bermakna. | Agregasikan per satuan atau gunakan indikator tanpa satuan. |
 
-Temuan tersebut merupakan observasi kualitatif dari data asli, bukan hasil simulasi. Identitas produk yang terkait temuan, angka pasti, waktu ketidaksesuaian, peringkat, dan metrik komersial tidak dipublikasikan. Kebenaran faktual catatan asli belum diverifikasi secara independen.
+## Rekomendasi strategis
 
-## Kerangka evaluasi portofolio
+Prioritaskan investigasi terhadap produk yang tumbuh tinggi tetapi memiliki fluktuasi besar. Untuk kelompok relatif stabil, pertimbangkan upaya mempertahankan kinerja sambil mengevaluasi peluang pengembangan. Sebelum ekspansi, diperlukan bukti tambahan mengenai permintaan, penjualan, persediaan, kapasitas produksi, biaya, dan margin.
 
-CAGR merangkum pertumbuhan jangka panjang, sedangkan simpangan baku pertumbuhan YoY menggambarkan variasi historis. Produk dibandingkan secara relatif terhadap portofolio dengan pengujian sensitivitas berdasarkan metrik, batas klasifikasi, dan periode pengamatan.
+## Keterbatasan dan kerahasiaan
 
-Laporan Power BI asli mengelompokkan produk dalam segmen Steady Growth dan Volatile Growth. Pertumbuhan tinggi tidak otomatis menunjukkan profitabilitas atau kelayakan ekspansi. Diperlukan data permintaan, penjualan, persediaan, margin, kapasitas, serta informasi pasar sebelum mengambil keputusan. Tidak ada klaim mengenai dampak bisnis yang telah terukur.
-
-## Dashboard Power BI
-
-Ekspor PDF laporan asli memuat empat halaman:
-
-- Ringkasan eksekutif: indikator utama, tren produksi, perbandingan produk, dan distribusi segmen.
-- Kinerja produk: produksi, harga, pertumbuhan, volatilitas, dan indeks historis.
-- Strategi portofolio: matriks pertumbuhan-volatilitas, peringkat, sensitivitas segmentasi, dan rekomendasi.
-- Kualitas data: hasil rekonsiliasi, matriks audit, dan cakupan harga.
-
-Ekspor PDF asli tidak diunggah karena mengandung angka operasional, peringkat produk, dan rincian audit internal. [Pratinjau publik](../assets/demo_preview.svg) menggunakan data fiktif dan bukan tangkapan layar Power BI asli. Lihat [dokumentasi BI](../dashboard/README.md) untuk desain contoh yang dapat direproduksi.
-
-## Bukti dan reproduksi
-
-Proposal program menjelaskan lingkup Data Analyst. Surat keterangan implementasi mencatat komitmen penerapan hasil karya mahasiswa, bukan bukti bahwa dashboard ini telah digunakan secara operasional. Dokumen asli tidak diunggah. [Contoh teknis sintetis](reproducibility.md) memungkinkan pembaca memeriksa metodologi, kode, dan dokumentasi pengujian tanpa memperoleh data internal. Hasil numeriknya bukan hasil studi kasus asli.
+Hasil merupakan analisis deskriptif dari data sementara yang belum diverifikasi secara faktual. Tidak ada klaim bahwa rekomendasi sudah meningkatkan kinerja bisnis atau dashboard telah diimplementasikan dalam operasional mitra. Dokumen ini tidak memuat angka komersial, identitas produk terkait temuan, atau rincian audit internal. [Visual laporan asli dengan sensor selektif](../dashboard/) memperlihatkan struktur penyampaian analisis tanpa membagikan dataset.

@@ -1,129 +1,84 @@
 # Analisis Portofolio Produk Agribisnis
 
-**Studi kasus analisis data bisnis nyata | Studi Independen VINIX7 | Python · SQL · Power BI**
+**Studi kasus Data Analyst | Studi Independen VINIX7 | Excel · Python · MySQL · Power BI**
 
-Proyek ini berfokus pada analisis kinerja produksi historis, kualitas data, dan penentuan prioritas evaluasi pengembangan produk pada mitra agribisnis di Cangkringan, Yogyakarta. Analisis asli menggunakan catatan operasional mitra periode 2020–2025.
+Proyek ini menganalisis catatan produksi historis mitra agribisnis di Cangkringan, Yogyakarta, periode 2020–2025. Analisis dilakukan untuk memahami kinerja produk, mengevaluasi kualitas pencatatan, dan menyusun pertimbangan strategis dalam pengembangan portofolio produk.
 
-Repositori ini menyajikan metodologi, temuan kualitatif, rekomendasi bisnis, serta dokumentasi dashboard Power BI. Data sintetis yang dibuat secara terpisah disediakan agar kode analisis dapat dijalankan ulang tanpa membuka data internal perusahaan.
+Repositori ini merupakan dokumentasi portofolio pekerjaan nyata, bukan proyek simulasi atau paket perangkat lunak. Dataset mentah dan file kerja internal tidak disertakan untuk menjaga kerahasiaan informasi mitra. Gambar dashboard berasal dari ekspor laporan Power BI asli dengan sensor selektif.
 
-[Studi kasus dan rekomendasi bisnis](docs/case_study.md) · [Panduan menjalankan ulang analisis](docs/reproducibility.md) · [Dokumentasi Power BI](dashboard/README.md)
+## Latar belakang dan tujuan
 
-## Latar belakang
+Catatan produksi dan harga historis tersedia dalam beberapa tabel spreadsheet dengan tingkat kelengkapan dan konsistensi yang berbeda. Data tersebut perlu ditata dan diperiksa sebelum digunakan untuk mendukung keputusan pengembangan produk.
 
-Catatan produksi historis mitra tersebar dalam beberapa tabel spreadsheet. Sebelum data digunakan untuk mendukung pengambilan keputusan, diperlukan pemeriksaan konsistensi pencatatan, analisis pertumbuhan dan volatilitas produksi, serta identifikasi keterbatasan data.
+Tujuan proyek adalah memahami tren produksi dan stabilitas pertumbuhan, menilai konsistensi antartabel, mengelompokkan produk berdasarkan karakteristik historis, serta menyampaikan rekomendasi yang mempertimbangkan keterbatasan data.
 
-## Tujuan proyek
+## Alur pengerjaan
 
-- Mengidentifikasi tren produksi dan pertumbuhan historis produk.
-- Memeriksa kelengkapan serta konsistensi data antartabel.
-- Mengelompokkan produk berdasarkan pertumbuhan dan volatilitas produksi.
-- Menyusun visualisasi dan rekomendasi bisnis sebagai dasar evaluasi manajemen.
+| Tahap | Alat | Hasil pekerjaan |
+|---|---|---|
+| Pemahaman dan persiapan data | Microsoft Excel | Identifikasi struktur rekap produksi, harga, periode, dan satuan produk. |
+| Audit dan analisis eksploratif | Python | Rekonsiliasi catatan, analisis pertumbuhan, volatilitas, cakupan harga, dan segmentasi. |
+| Analisis basis data | MySQL | Pengolahan metrik analitik melalui query dan views serta pemeriksaan konsistensi hasil dengan Python. |
+| Visualisasi dan rekomendasi | Power BI | Empat halaman dashboard untuk ringkasan eksekutif, kinerja produk, strategi portofolio, dan kualitas data. |
 
-## Alur analisis
-
-![Alur analisis](assets/workflow.svg)
-
-1. Menata ulang tabel produksi dan harga menjadi observasi berdasarkan produk dan tahun.
-2. Memeriksa data kosong, merekonsiliasi catatan pembanding, serta menyeragamkan identitas dan satuan produk.
-3. Melakukan analisis eksploratif menggunakan pertumbuhan tahunan (YoY), CAGR, dan statistik deskriptif.
-4. Melakukan segmentasi portofolio berdasarkan pertumbuhan relatif dan volatilitas serta menguji sensitivitas klasifikasi.
-5. Menerjemahkan temuan menjadi rekomendasi bisnis dan visualisasi Power BI.
-
-## Temuan dari studi kasus asli
-
-Temuan berikut berasal dari catatan mitra. Angka produksi, harga, peringkat produk, dan rincian ketidaksesuaian internal tidak dipublikasikan.
-
-| Temuan | Implikasi dan rekomendasi |
-|---|---|
-| Volume produksi akhir periode lebih tinggi dibandingkan awal periode pada produk yang diamati. | Evaluasi permintaan, kapasitas, dan margin sebelum melakukan ekspansi. |
-| Beberapa produk mengalami penurunan tahunan meskipun bertumbuh dalam jangka panjang. | Pertimbangkan volatilitas selain pertumbuhan untuk menilai stabilitas kinerja. |
-| Tabel pembanding memiliki data kosong dan nilai yang tidak konsisten. | Tetapkan sumber pencatatan utama dan lakukan verifikasi bersama mitra. |
-| Informasi harga historis belum lengkap untuk sebagian produk. | Jangan mengganti harga yang kosong dengan nol atau memperkirakan pendapatan hanya dari produksi. |
-| Produk dicatat menggunakan satuan fisik yang berbeda. | Bandingkan volume dalam satuan sejenis atau gunakan indikator pertumbuhan tanpa satuan. |
-
-Hasil segmentasi pada laporan asli membedakan produk dengan pertumbuhan relatif stabil (*Steady Growth*) dan pertumbuhan berfluktuasi (*Volatile Growth*). Produk dengan pertumbuhan tinggi tetap memerlukan evaluasi stabilitas, permintaan, biaya, dan kapasitas sebelum pengembangan.
-
-Baca [studi kasus lengkap](docs/case_study.md) untuk memahami interpretasi dan rekomendasinya. Temuan bersifat deskriptif, berdasarkan data sementara yang belum diverifikasi secara faktual oleh mitra, dan bukan bukti peningkatan kinerja bisnis setelah implementasi.
+Lihat dokumentasi [Excel](excel/README.md), [Python](python/README.md), [MySQL](sql/README.md), dan [metodologi](docs/methodology.md). Dokumen tersebut merangkum pekerjaan asli tanpa menyertakan file sumber internal.
 
 ## Dashboard Power BI
 
-Dashboard asli telah disusun dan didokumentasikan dalam laporan empat halaman:
+Keempat gambar berikut berasal dari **ekspor laporan Power BI asli**, bukan rekonstruksi atau visualisasi dengan data sintetis. Informasi sensitif seperti angka KPI, skala numerik, identitas produk, dan rincian audit ditutup secara permanen pada gambar. Sebagian bentuk grafik dipertahankan untuk memperlihatkan cara penyampaian tren dan perbandingan relatif. Gambar bersifat statis, bukan dashboard interaktif.
 
-| Halaman | Fungsi |
+### 1. Ringkasan eksekutif
+
+![Ringkasan eksekutif Power BI asli dengan sensor selektif](dashboard/01-executive-overview.png)
+
+Menyajikan tren produksi historis, perbandingan produk dalam satuan sejenis, indikator utama, segmentasi, dan ringkasan strategi.
+
+### 2. Kinerja produk
+
+![Kinerja produk Power BI asli dengan sensor selektif](dashboard/02-product-performance.png)
+
+Menyajikan perkembangan volume produksi, harga, pertumbuhan tahunan, CAGR, volatilitas, dan indeks historis berdasarkan pilihan produk.
+
+### 3. Strategi portofolio
+
+![Strategi portofolio Power BI asli dengan sensor selektif](dashboard/03-portfolio-strategy.png)
+
+Menggunakan matriks pertumbuhan dan volatilitas, peringkat CAGR, serta evaluasi sensitivitas untuk mendukung penentuan prioritas evaluasi produk. Identitas, angka, dan rekomendasi spesifik per produk disamarkan.
+
+### 4. Kualitas data
+
+![Kualitas data Power BI asli dengan sensor selektif](dashboard/04-data-quality.png)
+
+Mendokumentasikan struktur analisis rekonsiliasi, distribusi status audit, matriks produk-tahun, dan cakupan harga. Rincian audit internal disembunyikan.
+
+## Temuan utama dan rekomendasi
+
+| Temuan analisis asli | Implikasi dan rekomendasi |
 |---|---|
-| Ringkasan eksekutif (Product Portfolio Intelligence) | Menampilkan indikator utama, tren produksi, perbandingan produk, distribusi segmen, dan ringkasan rekomendasi. |
-| Kinerja produk (Product Performance) | Menampilkan volume produksi, harga historis, pertumbuhan YoY, CAGR, volatilitas, serta indeks produksi dan harga. |
-| Strategi portofolio (Portfolio Strategy) | Menampilkan matriks pertumbuhan dan volatilitas, peringkat CAGR, segmentasi, konsistensi klasifikasi, dan rekomendasi strategis. |
-| Kualitas data (Data Quality) | Menampilkan hasil rekonsiliasi, data pembanding yang kosong, ketidaksesuaian nilai, matriks audit produk-tahun, dan cakupan harga. |
+| Volume produksi akhir periode lebih tinggi daripada awal periode pada produk yang diamati, tetapi beberapa seri mengalami penurunan tahunan. | Evaluasi keberlanjutan pertumbuhan, permintaan, dan kapasitas. Gunakan CAGR bersama volatilitas. |
+| Portofolio memperlihatkan kelompok pertumbuhan yang relatif stabil dan berfluktuasi. | Bedakan strategi mempertahankan kinerja dan menginvestigasi fluktuasi sebelum menentukan prioritas pengembangan. |
+| Terdapat catatan pembanding yang kosong dan perbedaan nilai antartabel. | Tetapkan sumber pencatatan utama dan lakukan rekonsiliasi bersama mitra. |
+| Cakupan data harga belum lengkap untuk seluruh produk. | Lengkapi pencatatan harga, penjualan, dan biaya sebelum evaluasi finansial. |
+| Produk menggunakan satuan fisik berbeda. | Agregasikan hanya dalam satuan sejenis dan gunakan indikator pertumbuhan tanpa satuan untuk perbandingan lintas produk. |
 
-### Pratinjau dashboard untuk publik
+Baca [studi kasus lengkap](docs/case_study.md) untuk penjelasan dan pertimbangan strategis.
 
-Keempat visual berikut merupakan rekonstruksi tata letak berdasarkan ekspor Power BI asli. Identitas mitra, nilai KPI, bentuk grafik yang merepresentasikan nilai aktual, peringkat produk, dan rincian audit disembunyikan. Visual ini bersifat statis, bukan tangkapan layar asli atau dashboard interaktif.
+## Keterbatasan analisis
 
-<details open>
-<summary><b>1. Ringkasan eksekutif</b></summary>
+Catatan sumber bersifat sementara dan belum diverifikasi secara faktual dengan mitra. Kecocokan antarcatatan atau antaralat tidak membuktikan bahwa data operasional benar. Produksi tidak sama dengan penjualan, sedangkan harga saja tidak cukup untuk menghitung pendapatan atau profitabilitas. Segmentasi merupakan penyaringan awal untuk evaluasi strategis, bukan keputusan investasi final. Tidak ada klaim bahwa dashboard telah diterapkan secara operasional atau menghasilkan dampak finansial terukur.
 
-![Ringkasan eksekutif](assets/dashboard-public/01-executive-overview.svg)
+## Kerahasiaan data
 
-</details>
+Data Excel asli, notebook internal, query yang memuat informasi privat, kredensial, file Power BI (.pbix), dan ekspor PDF internal tidak diunggah. Gambar publik masih memperlihatkan pola relatif pada beberapa grafik. Publikasi rincian tambahan memerlukan persetujuan mitra. Informasi dalam repositori ini bukan sumber data operasional perusahaan.
 
-<details>
-<summary><b>2. Kinerja produk</b></summary>
+## Struktur dokumentasi
 
-![Kinerja produk](assets/dashboard-public/02-product-performance.svg)
-
-</details>
-
-<details>
-<summary><b>3. Strategi portofolio</b></summary>
-
-![Strategi portofolio](assets/dashboard-public/03-portfolio-strategy.svg)
-
-</details>
-
-<details>
-<summary><b>4. Kualitas data</b></summary>
-
-![Kualitas data](assets/dashboard-public/04-data-quality.svg)
-
-</details>
-
-File Power BI asli dan ekspor PDF internal tidak diunggah. Untuk melihat contoh analisis dengan grafik dan angka fiktif yang dapat direproduksi, buka [panduan reproduksi](docs/reproducibility.md#temuan-utama-demonstrasi).
-
-## Struktur dan implementasi
-
-| Komponen | Lokasi |
+| Folder | Isi |
 |---|---|
-| Audit data, analisis eksploratif, dan segmentasi | [notebooks/](notebooks/) |
-| Alur pengolahan Python dan pengujian | [scripts/](scripts/) |
-| Skema basis data, views, dan analisis SQL | [sql/](sql/) |
-| Diagram relasi basis data | [ERD](assets/erd.svg) |
-| Definisi metrik dan metodologi | [Metodologi](docs/methodology.md) |
-| Data sintetis dan dokumentasi pengujian | [Panduan reproduksi](docs/reproducibility.md) |
+| [excel/](excel/) | Pemahaman dan persiapan data |
+| [python/](python/) | Audit, EDA, dan segmentasi |
+| [sql/](sql/) | Analisis MySQL |
+| [dashboard/](dashboard/) | Empat gambar laporan Power BI asli dan keterangan sensor |
+| [docs/](docs/) | Studi kasus, metodologi, dan keterbatasan |
 
-## Cara menjalankan ulang kode
-
-Gunakan Python 3.10 atau versi lebih baru. Jalankan perintah berikut dari folder utama repositori:
-
-```bash
-python scripts/generate_demo_data.py
-python scripts/run_demo.py
-python scripts/test_demo.py
-python scripts/test_sql_demo.py
-```
-
-Notebook bersifat opsional dan memerlukan Jupyter serta ipykernel. Pengujian kompatibilitas SQL menggunakan SQLite, sedangkan pengaturan MySQL dijelaskan dalam [panduan MySQL](docs/mysql_setup.md). Contoh publik tidak menghasilkan angka yang sama dengan analisis asli karena menggunakan data sintetis.
-
-## Kerahasiaan dan keterbatasan
-
-- Data mentah mitra, laporan internal, angka operasional, kredensial, serta dataset yang tertanam dalam file Power BI tidak didistribusikan.
-- CSV publik, hasil pengolahan, dan pratinjau SVG menggunakan data sintetis, bukan hasil kinerja perusahaan.
-- Produksi tidak sama dengan penjualan. Harga saja tidak cukup untuk menghitung pendapatan atau profitabilitas.
-- Periode pengamatan tahunan yang terbatas mendukung analisis deskriptif, bukan kesimpulan sebab-akibat atau prediksi yang andal.
-- Hasil rekonsiliasi tidak membuktikan kebenaran faktual catatan produksi. Verifikasi dengan mitra tetap diperlukan.
-- Belum ada klaim bahwa dashboard telah diterapkan secara operasional atau menghasilkan dampak bisnis yang terukur.
-- Publikasi tangkapan layar atau laporan interaktif asli memerlukan pemeriksaan informasi dan persetujuan mitra.
-
-## Konteks proyek
-
-Proyek Berdampak, Program Studi Independen VINIX7, Cangkringan, Yogyakarta. Lingkup Data Analyst dalam proposal program mencakup pembersihan data, analisis eksploratif, visualisasi, dan penyusunan laporan analitik. Studi kasus nyata dipisahkan dari contoh teknis sintetis untuk menjaga kerahasiaan informasi mitra.
+**Konteks:** Proyek Berdampak dalam Program Studi Independen VINIX7. Lingkup Data Analyst mencakup pembersihan data, analisis eksploratif, visualisasi, serta penyusunan laporan analitik.
